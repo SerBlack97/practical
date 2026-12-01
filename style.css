@@ -1,0 +1,43 @@
+* {
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    max-width: 2000px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.typewrapper {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+
+
+
+.availablecards, .mycards, .cardpull {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.card.fire {
+    background-color: red;
+}
+
+.card.water {
+    background-color: blue;
+}
+
+.card.grass {
+    background-color: rgb(44, 192, 44);
+}
+
+.card.electric {
+    background-color: rgb(219, 124, 16);
+}
