@@ -16,7 +16,9 @@ body {
 #head{
     background-color: black;
     color: white;
-    padding: 30px;
+    padding-top: 10px;
+    padding-left: 30px;
+    height: 100px;
 }
 .typewrapper, .cardpull, .cardwrapper, .binder {
     max-width: 2000px;

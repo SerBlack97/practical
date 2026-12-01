@@ -1,3 +1,4 @@
+//pokemon array
 const pokemon = [
   {
     name: "Emberfox",
@@ -41,8 +42,10 @@ const pokemon = [
   }
 ];
 
+//binder creation
 let binder = [];
 
+//references from HTML
 const typeSelect = document.getElementById("types");
 const packButton = document.querySelector(".openpack");
 const clearButton = document.querySelector(".clearbinder");
@@ -51,6 +54,7 @@ const availableCard = document.querySelector(".availablecards");
 const myCards = document.querySelector(".mycards");
 const valueDisplay = document.getElementById("typevalue");
 
+//create cards from pokemon array
 function renderCards(cardList, container) {
     container.innerHTML = "";
     cardList.forEach(card => {
@@ -65,6 +69,7 @@ function renderCards(cardList, container) {
     });
 }
 
+//display value and count based on selected filter
 function updateValue(cardList) {
     const count = cardList.length;
     const total = cardList.reduce((sum, card) => sum + Number(card.price), 0);
@@ -72,6 +77,7 @@ function updateValue(cardList) {
     valueDisplay.textContent = `Showing ${count} cards worth $${total} total`;
 }
 
+//display selected filter
 typeSelect.addEventListener("change", () => {
     const selected = typeSelect.value;
     if (selected === "all") {
@@ -84,6 +90,7 @@ typeSelect.addEventListener("change", () => {
     }
 });
 
+//function for randomized card pull
 packButton.addEventListener("click", () => {
     const random = Math.floor(Math.random() * pokemon.length);
     const pulled = pokemon[random];
@@ -95,10 +102,12 @@ packButton.addEventListener("click", () => {
     renderCards(binder, myCards);   
 });
 
+//function to reset binder
 clearButton.addEventListener("click", () => {
     binder = [];
     cardPullD.innerHTML = "";
     renderCards(binder, myCards);
 });
 
+//run card function
 renderCards(pokemon, availableCard);
