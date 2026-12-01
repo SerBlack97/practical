@@ -6,38 +6,55 @@
 body {
     max-width: 2000px;
     margin: 0 auto;
-    padding: 30px;
 }
 
 .typewrapper {
-    display: flex;
     gap: 12px;
     margin-bottom: 20px;
-    flex-wrap: wrap;
 }
 
-
-
+#head{
+    background-color: black;
+    color: white;
+    padding: 30px;
+}
+.typewrapper, .cardpull, .cardwrapper, .binder {
+    max-width: 2000px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 30px;
+    padding-right: 30px;
+}
 
 .availablecards, .mycards, .cardpull {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 15px;
-    margin-top: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
 }
 
 .card.fire {
     background-color: red;
+    color: white;
+    border-radius: 10px;
+    padding: 5px;
 }
 
 .card.water {
     background-color: blue;
+    color: white;
+    border-radius: 10px;
+    padding: 5px;
 }
 
 .card.grass {
     background-color: rgb(44, 192, 44);
+    color: white;
+    border-radius: 10px;
+    padding: 5px;
 }
 
 .card.electric {
     background-color: rgb(219, 124, 16);
+    border-radius: 10px;
+    padding: 5px;
 }

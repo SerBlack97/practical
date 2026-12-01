@@ -49,6 +49,7 @@ const clearButton = document.querySelector(".clearbinder");
 const cardPullD = document.querySelector(".cardpull");
 const availableCard = document.querySelector(".availablecards");
 const myCards = document.querySelector(".mycards");
+const valueDisplay = document.getElementById("typevalue");
 
 function renderCards(cardList, container) {
     container.innerHTML = "";
@@ -63,14 +64,20 @@ function renderCards(cardList, container) {
         container.appendChild(cardEle);
     });
 }
+function updateValue(cardList) {
+    const total = cardList.reduce((sum, card) => sum + Number(card.price), 0);
+    valueDisplay.textContent = `Total value of cards are $${total}`;
+}
 
 typeSelect.addEventListener("change", () => {
     const selected = typeSelect.value;
     if (selected === "all") {
         renderCards(pokemon, availableCard);
+        updateValue(pokemon);
     } else {
         const filtered = pokemon.filter(card => card.type === selected);
         renderCards(filtered, availableCard);
+        updateValue(filtered);
     }
 });
 
@@ -79,12 +86,10 @@ packButton.addEventListener("click", () => {
     const pulled = pokemon[random];
 
     binder.push(pulled);
-   cardPullD.innerHTML = `
-        <div class="card ${pulled.type}">
-            <h3>${pulled.name}</h3>
-            <p>Value: $${pulled.price}</p>
-        </div>
-    `;
+    cardPullD.innerHTML = 
+    `<p>you've opened ${pulled.name} and its worth $${pulled.price}!</p>`;
+
+    renderCards(binder, myCards);   
 });
 
 clearButton.addEventListener("click", () => {
