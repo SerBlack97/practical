@@ -49,7 +49,7 @@ let binder = [];
 const typeSelect = document.getElementById("types");
 const packButton = document.querySelector(".openpack");
 const clearButton = document.querySelector(".clearbinder");
-const cardPullD = document.querySelector(".cardpull");
+const cardPull = document.querySelector(".cardpull");
 const availableCard = document.querySelector(".availablecards");
 const myCards = document.querySelector(".mycards");
 const valueDisplay = document.getElementById("typevalue");
@@ -96,7 +96,7 @@ packButton.addEventListener("click", () => {
     const pulled = pokemon[random];
 
     binder.push(pulled);
-    cardPullD.innerHTML = 
+    cardPull.innerHTML = 
     `<p>you've opened ${pulled.name} and its worth $${pulled.price}!</p>`;
 
     renderCards(binder, myCards);   
