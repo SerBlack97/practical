@@ -58,15 +58,18 @@ function renderCards(cardList, container) {
         cardEle.classList.add("card", card.type);
         cardEle.innerHTML = `
         <h3>${card.name}</h3>
-        <p>Type: ${card.type}</p>
-        <p>Price: $${card.price}</p>
+        <p>${card.type}</p>
+        <p>$${card.price}</p>
         `;
         container.appendChild(cardEle);
     });
 }
+
 function updateValue(cardList) {
+    const count = cardList.length;
     const total = cardList.reduce((sum, card) => sum + Number(card.price), 0);
-    valueDisplay.textContent = `Total value of cards are $${total}`;
+    
+    valueDisplay.textContent = `Showing ${count} cards worth $${total} total`;
 }
 
 typeSelect.addEventListener("change", () => {
